@@ -22,7 +22,7 @@ module Api
       rescue ActiveRecord::RecordInvalid => e
         render json: { error: e.record.errors.full_messages }, status: :unprocessable_entity
       rescue ArgumentError
-        render json: { error: ["occurred_at is invalid"] }, status: :unprocessable_entity
+        render json: { error: [ "occurred_at is invalid" ] }, status: :unprocessable_entity
       end
 
       private
