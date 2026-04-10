@@ -1,10 +1,10 @@
 FactoryBot.define do
   factory :cart_event do
-    tenant { nil }
-    cart { nil }
-    event_id { "MyString" }
-    event_type { "MyString" }
-    occurred_at { "2026-04-10 01:45:52" }
-    payload { "" }
+    association :tenant
+    association :cart, tenant: tenant
+    sequence(:event_id) { |n| "evt-#{n}" }
+    event_type { "item_added" }
+    occurred_at { Time.current }
+    payload { { "product_id" => "p-1", "quantity" => 1 } }
   end
 end

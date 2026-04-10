@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :tenant do
-    name { "MyString" }
-    api_key { "MyString" }
+    sequence(:name) { |n| "Demo Store #{n}" }
+    sequence(:api_key) { |n| "demo-key-#{n}" }
   end
 end

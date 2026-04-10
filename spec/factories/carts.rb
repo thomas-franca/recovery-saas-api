@@ -1,9 +1,9 @@
 FactoryBot.define do
   factory :cart do
-    tenant { nil }
-    external_id { "MyString" }
-    status { "MyString" }
-    abandoned_at { "2026-04-10 01:44:55" }
-    recovered_at { "2026-04-10 01:44:55" }
+    association :tenant
+    sequence(:external_id) { |n| "cart-#{n}" }
+    status { "active" }
+    abandoned_at { nil }
+    recovered_at { nil }
   end
 end

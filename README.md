@@ -76,6 +76,10 @@ Application healthcheck endpoint.
 sudo docker compose up --build api worker db redis
 ```
 
+Development-only note:
+- `docker-compose.yml` uses local credentials (for example `POSTGRES_PASSWORD=postgres`) for local setup only.
+- Do not reuse these credentials in production.
+
 Healthcheck:
 
 ```bash
